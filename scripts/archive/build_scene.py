@@ -1,8 +1,20 @@
 """
+ARCHIVED: this is the script that assembled Ghost.blend.
+
+It is kept for reference, not for reuse. It is not part of the render pipeline and it
+will not run as-is: it expects an input .blend that this repository no longer ships.
+Ghost.blend is the scene now; bake it with scripts/bake_cloth.py and render it with
+scripts/render.sh.
+
+Read it if you want to see how the lighting rig, the cloth pin group, the camera rigs,
+the volumetrics and the compositor tree were put together, with values and reasoning.
+"""
+
+"""
 improve_ghost.py - rebuild the Ghost animation scene from the original Ghost.blend.
 
 Run headless:
-    blender -b Ghost.blend --factory-startup -P scripts/improve_ghost.py -- --out Ghost_v2.blend
+    blender -b Ghost.blend --factory-startup -P scripts/improve_ghost.py -- --out Ghost.blend
 
 What it changes, and why. Every "before" value below was measured from the original file.
 
@@ -33,7 +45,7 @@ from mathutils import Vector
 
 # ----------------------------------------------------------------------------- args
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-OUT = "Ghost_v2.blend"
+OUT = "Ghost.blend"
 for i, a in enumerate(argv):
     if a == "--out" and i + 1 < len(argv):
         OUT = argv[i + 1]
@@ -121,7 +133,7 @@ log("cycles (if selected): 48 -> 96 samples, OIDN denoise, bounces capped, caust
 sc.render.image_settings.file_format = "PNG"
 sc.render.image_settings.color_mode = "RGB"
 sc.render.image_settings.compression = 15
-sc.render.filepath = "//renders/v2/frame_"
+sc.render.filepath = "//renders/frames/frame_"
 sc.render.use_overwrite = False     # lets an interrupted render resume
 sc.render.use_placeholder = True
 
