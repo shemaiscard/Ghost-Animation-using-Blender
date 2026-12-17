@@ -12,8 +12,6 @@ no rigged figure: a hidden sphere and cylinder push a 6,491-vertex sheet around,
 the viewer reads as a ghost, the hood, the shoulders, the ragged hem, is the fabric solving
 against those colliders. The smoke is a Mantaflow simulation emitted from that same fabric.
 
-The earlier 14-second version is tagged `v2`.
-
 ## The film
 
 `renders/ghost.mp4`
@@ -63,12 +61,12 @@ one by one, and the empty sheet lies in the mist.
 
 ## How the scene is built
 
-`scripts/halloween.py` opens the v2 scene and adds everything new to a `HALLOWEEN` collection,
+`scripts/halloween.py` opens the earlier version's scene and adds everything new to a `HALLOWEEN` collection,
 which it deletes and rebuilds on every run. Settings it changes are set to absolute values, so
 running it twice gives the same file.
 
-**The ghost.** As in v2, a hidden UV sphere (the head) and a cylinder (the shoulders) are
-colliders that push the sheet. The v2 sheet was a 17-unit square over a head 0.9 units wide:
+**The ghost.** As in the earlier version, a hidden UV sphere (the head) and a cylinder (the shoulders) are
+colliders that push the sheet. The earlier sheet was a 17-unit square over a head 0.9 units wide:
 its corners hung 12 units from the crown and dragged on the floor at any hover height. The
 script cuts it to a round hem with a ragged edge, about 7.6 units from the crown along the
 cloth, and the ghost now hovers with the hem 2.4 to 3 units clear of the floor.
@@ -80,7 +78,7 @@ local mapping from UV offsets to scene units so the eyes keep their shape. The s
 toward the hem through a UV-distance ramp into a transparent shader, and a `HEM` vertex group
 over the same band is where the smoke comes from.
 
-**Letting go.** The v2 ending keyed `pin_stiffness` from 1.0 to 0.0. That has no effect on
+**Letting go.** The earlier ending keyed `pin_stiffness` from 1.0 to 0.0. That has no effect on
 vertices pinned at full weight: Blender locks them to the object, so the crown would have
 followed the root down through the floor. A Vertex Weight Mix modifier ahead of the Cloth
 modifier now fades the whole `PIN` group to zero over the release, and the cloth reads vertex
@@ -93,7 +91,7 @@ trees and bats. Inside are thirteen carved jack-o'-lanterns and eight candle clu
 modelled by the script: the pumpkin faces are boolean cuts through a ribbed, solidified shell,
 with a point light inside each one.
 
-**Light.** The ten even corridor lamps of v2 are gone. Cold moonlight from a Sun lamp comes
+**Light.** The ten even corridor lamps of the earlier version are gone. Cold moonlight from a Sun lamp comes
 through the windows and cuts beams through the haze. The jack-o'-lanterns and candles make warm
 pools with dark gaps between them, and a cold point light inside the sheet glows when the eyes
 light up. Each flame flickers through a Noise F-modifier on a custom property that both the
@@ -198,7 +196,7 @@ All times are for a laptop with an Intel Core i5-1240P and Intel Iris Xe graphic
 
 | Script | What it does |
 |---|---|
-| `scripts/halloween.py` | Builds the Halloween scene into the v2 file: set, props, lights, volumes, ghost, smoke setup, cameras, cues, compositor and render settings. |
+| `scripts/halloween.py` | Builds the Halloween scene into the earlier scene file: set, props, lights, volumes, ghost, smoke setup, cameras, cues, compositor and render settings. |
 | `scripts/timing.json` | Shot starts, lightning, ghost and sound cues, shared by picture and sound. |
 | `scripts/bake_cloth.py` | Bakes the cloth cache to disk and marks it baked. Documents the headless-Blender traps below. |
 | `scripts/place_face.py` | Fits the face to the baked cloth. |
@@ -206,7 +204,7 @@ All times are for a laptop with an Intel Core i5-1240P and Intel Iris Xe graphic
 | `scripts/make_audio.py` | Synthesises the soundtrack. |
 | `scripts/render.sh` | Renders the PNG sequence and encodes it with the audio, two-pass, under 45 MB. |
 | `scripts/verify_delivery.sh` | Checks the finished render, the audio and the repository. |
-| `scripts/archive/build_scene.py` | The script that assembled the v2 scene. Kept for reference; it is not part of the render pipeline. |
+| `scripts/archive/build_scene.py` | The script that assembled the earlier scene. Kept for reference; it is not part of the render pipeline. |
 
 Four things here are worth knowing if you bake Blender scenes headlessly:
 
