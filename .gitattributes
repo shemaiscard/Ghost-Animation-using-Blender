@@ -4,8 +4,7 @@
 #
 #   Ghost.blend is about 2 MB, because it has no packed HDR and no embedded render result.
 #   The finished mp4 is about 42 MB, which render.sh keeps under GitHub's 50 MB warning, and
-#   the older films and the original Ghost.tar.xz stay in history, so a full clone is
-#   around 80 MB. That is fine for a plain clone.
+#   a full clone with its history is around 80 MB. That is fine for a plain clone.
 #
 #   LFS would cost more than it saves here. It needs `git lfs install` on every machine
 #   that clones, GitHub's free tier caps storage and bandwidth at 1 GB per month each, and

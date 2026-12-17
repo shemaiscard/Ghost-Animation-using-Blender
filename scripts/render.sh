@@ -8,8 +8,8 @@
 #   BLENDER=/path/to/blender ./scripts/render.sh
 #
 # Frames go to renders/frames/ (renders/frames_s50/ for SCALE=50) as PNGs rather than
-# straight to mp4. The original project rendered directly to video, which means a crash at
-# frame 120 of 135 loses everything; with a sequence you just rerun and Blender skips what
+# straight to mp4. Rendering directly to video means a crash near the end loses
+# everything; with a sequence you just rerun and Blender skips what
 # exists. The render holds a sleep/idle inhibitor lock, so an idle laptop does not suspend
 # halfway through a night render.
 #

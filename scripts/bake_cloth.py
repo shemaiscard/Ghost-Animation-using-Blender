@@ -7,8 +7,8 @@ Two things make a headless cloth bake fail silently, and both bit this project:
 
 1. bpy.ops.ptcache.bake() no-ops in background mode. You have to step the timeline and
    force a depsgraph evaluation per frame instead.
-2. The original Ghost.blend shipped with point_cache.is_baked = True but no actual cache
-   data (totpoint 0, memory-only). Blender trusts that flag and serves the stale cache
+2. A .blend can carry point_cache.is_baked = True with no actual cache data
+   (totpoint 0, memory-only). Blender trusts that flag and serves the stale cache
    rather than simulating, so every frame comes back identical. free_bake() clears it.
 
 Cloth is a sequential solver: frames must be visited in order, one at a time. Jumping

@@ -1,15 +1,15 @@
 """
-halloween.py - turn the v2 corridor scene into the one-minute Halloween film.
+halloween.py - build the one-minute Halloween film on the base scene in Ghost.blend.
 
     blender -b Ghost.blend --factory-startup -P scripts/halloween.py -- [--engine EEVEE|CYCLES]
             [--smoke-res N] [--face holes|glow] [--out PATH]
 
-It opens the v2 scene and builds everything on top of it: arched windows with moonlight,
+The base scene is the hall, the sheet and its colliders. This script builds everything else: arched windows with moonlight,
 jack-o'-lanterns, candles, cobwebs, a moon with bare branches and bats outside, ground mist,
 a smoke simulation that pours off the ghost's hem, five camera shots and the lighting cues.
 
 It can be run again on its own output. Everything it adds lives in the HALLOWEEN collection,
-which is deleted and rebuilt on each run, and every setting it changes on a v2 object is set
+which is deleted and rebuilt on each run, and every setting it changes on a base object is set
 to an absolute value, so a second run gives the same file as the first.
 
 All timing comes from scripts/timing.json, which scripts/make_audio.py reads too.
@@ -605,8 +605,8 @@ def moon(name, loc, radius, coll):
     return ob
 
 
-# ============================================================ 1. the set, measured from v2
-# The v2 "corridor" is a hall: a walkway (grnd1, y -12.6..11.9, z 0.083) between two low
+# ============================================================ 1. the set, measured from the base scene
+# The base "corridor" is a hall: a walkway (grnd1, y -12.6..11.9, z 0.083) between two low
 # curbs (column at y -13.4, top z 2.12; ccolumn at y 12.7, top z 1.83), side floors out to
 # walls at y -38.75 (wall 1) and y +37.94 (wall 2), 23 units high, and no ceiling. Floors and
 # walls run from x +28 to x -310 through Array modifiers.
@@ -617,7 +617,7 @@ WALL_Y = 37.94                   # inner face of the new window wall
 HALL_X = (-312.0, 28.6)
 CEIL_Z = 22.6
 for nm in ("column", "ccolumn", "grnd1", "wall 1", "wall 2", "CLOTH", "Sphere", "GHOST_ROOT", "CAM_AIM"):
-    assert nm in D.objects, f"v2 object {nm!r} missing: run this on the v2 Ghost.blend"
+    assert nm in D.objects, f"base object {nm!r} missing: run this on the Ghost.blend in this repository"
 
 # the moon: light travels along MOON_D (from +y, a little from +x, 21.6 degrees up)
 MOON_D = Vector((-0.24, -0.90, -0.37)).normalized()
@@ -794,7 +794,7 @@ link(D.objects.new("HW_Ceiling", box_mesh("HW_Ceiling", (HALL_X[0], -40.0, CEIL_
 link(D.objects.new("HW_EndNear", box_mesh("HW_EndNear", (HALL_X[1], -40.0, -1.0), (HALL_X[1] + 1.4, WALL_Y + 1.5, CEIL_Z + 1.0), stone)), SET)
 link(D.objects.new("HW_EndFar", box_mesh("HW_EndFar", (HALL_X[0] - 1.4, -40.0, -1.0), (HALL_X[0], WALL_Y + 1.5, CEIL_Z + 1.0), stone)), SET)
 
-# the walkway reads better a little damp: tighten the roughness range of the v2 floor
+# the walkway reads better a little damp: tighten the roughness range of the base floor
 fm = D.materials.get("Material.002")
 if fm and fm.use_nodes:
     for n in fm.node_tree.nodes:
@@ -880,7 +880,7 @@ sun.data.angle = math.radians(1.2)
 sun.data.use_shadow = True
 fill = D.objects.get("FILL_Bounce")
 if fill:
-    fill.data.energy = 25.0                    # was 320: the even fill is what flattened v2
+    fill.data.energy = 25.0                    # kept low: an even fill flattens the light pools
 ld = D.lights.new("HW_LightningSun", "SUN")
 ld.color = (0.80, 0.87, 1.0)
 ld.energy = 0.0
@@ -888,7 +888,7 @@ ld.angle = math.radians(2.0)
 lsun = link(D.objects.new("HW_LightningSun", ld), LIGHTS)
 lsun.rotation_mode = "QUATERNION"
 lsun.rotation_quaternion = LIGHTNING_D.to_track_quat("-Z", "Y")
-ember = D.objects["Light"]                     # the v2 ember inside the sheet becomes its cold glow
+ember = D.objects["Light"]                     # the point light inside the sheet is its cold glow
 ember.data.color = (0.55, 0.80, 1.0)
 ember.data.shadow_soft_size = 0.5
 log("lights: 10 floating practicals and the back rim removed; moon through the windows; lightning sun")
@@ -1065,8 +1065,8 @@ crown = [v.index for v in cloth.data.vertices if any(gg.group == pin.index and g
 cu_ = sum(vuv[i][0] for i in crown) / len(crown)
 cv_ = sum(vuv[i][1] for i in crown) / len(crown)
 CROWN_UV = (cu_, cv_)
-# The v2 sheet is 17 units square over a head 0.9 wide. Its corners hung 12 units from the
-# crown and dragged on the floor at any hover height, so cut it to a round hem with a ragged
+# The base sheet is 17 units square over a head 0.9 wide. Its corners would hang 12 units from
+# the crown and drag on the floor at any hover height, so cut it to a round hem with a ragged
 # edge, about 7.6 units from the crown along the cloth. A rerun finds nothing more to cut.
 bm = bmesh.new()
 bm.from_mesh(cloth.data)
