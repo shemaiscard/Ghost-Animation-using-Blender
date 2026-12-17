@@ -30,6 +30,14 @@ pc.use_disk_cache = True
 if end:
     pc.frame_end = end
 
+# An unbaked smoke domain must not run while the cloth is stepped: it is baked afterwards
+# from this cloth (scripts/bake_smoke.py). Only the domain is switched off, never a modifier
+# on the cloth object itself, because touching the cloth's own stack would reset its cache.
+domains = [m for o in bpy.data.objects for m in o.modifiers
+           if m.type == "FLUID" and m.fluid_type == "DOMAIN" and m.show_viewport]
+for m in domains:
+    m.show_viewport = False
+
 bpy.context.view_layer.objects.active = ob
 ob.select_set(True)
 with bpy.context.temp_override(point_cache=pc):
@@ -46,7 +54,8 @@ for f in range(lo, hi + 1):              # strictly sequential
     ev = ob.evaluated_get(dg)
     me = ev.to_mesh()                    # forces the modifier stack to actually evaluate
     if f % 24 == 0 or f == hi:
-        zs = [v.co.z for v in me.vertices]
+        mw = ev.matrix_world                 # world z, so the hover clearance reads directly
+        zs = [(mw @ v.co).z for v in me.vertices]
         el, done = time.time() - t0, f - lo + 1
         print(f"  f{f:4d}/{hi}  {el:6.1f}s  {el/done:5.2f}s/f  "
               f"eta {(hi-f)*el/done/60:5.1f}min  z {min(zs):6.2f}/{max(zs):6.2f}", flush=True)
@@ -54,4 +63,11 @@ for f in range(lo, hi + 1):              # strictly sequential
 
 dt = time.time() - t0
 print(f"BAKE DONE {dt/60:.1f} min for {hi-lo+1} frames = {dt/(hi-lo+1):.2f}s/frame", flush=True)
+# Mark the frames on disk as baked. A cache that is not marked baked is reset, and its files
+# deleted, whenever any Blender process that opens this file changes a physics setting.
+with bpy.context.temp_override(point_cache=pc):
+    bpy.ops.ptcache.bake_from_cache()
+print(f"cache marked baked: {pc.is_baked}", flush=True)
+for m in domains:
+    m.show_viewport = True
 bpy.ops.wm.save_mainfile()

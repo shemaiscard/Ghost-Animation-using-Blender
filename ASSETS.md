@@ -9,7 +9,7 @@ applying it blanket-style to a `.blend`, a render and an audio file is not meani
 | Asset | Origin | Licence |
 |---|---|---|
 | `Ghost.blend` | Authored by Shema Nkindi Giscard | CC BY 4.0 |
-| `assets/audio/ghost_bed.flac` | Synthesised by `scripts/make_audio.sh` | CC0 1.0 |
+| `assets/audio/ghost_bed.flac` | Synthesised by `scripts/make_audio.py` | CC0 1.0 |
 | `renders/ghost.mp4` | Render of `Ghost.blend` | CC BY 4.0 |
 | `docs/images/*.jpg` | Stills from `renders/ghost.mp4` | CC BY 4.0 |
 | `scripts/*` | This repository | MIT |
@@ -18,14 +18,21 @@ applying it blanket-style to a `.blend`, a render and an audio file is not meani
 
 **No environment texture.** A scene like this would normally load an HDR for its sky and
 ambient light, which means shipping someone else's image file, packing it into the `.blend`,
-and carrying its licence. This scene builds its night sky from a procedural Nishita Sky
-Texture instead. Nothing to download, nothing to relink, nothing to attribute.
+and carrying its licence. This scene builds its night sky procedurally instead: a gradient,
+Voronoi stars and a glow around the moon. Nothing to download, nothing to relink, nothing to
+attribute.
+
+**No downloaded models.** The jack-o'-lanterns, candles, cobwebs, bats, bare trees, moon and
+arched windows are built from primitives, curves and boolean cuts by `scripts/halloween.py`.
+The smoke is a Mantaflow simulation baked from the sheet's hem by `scripts/bake_smoke.py`,
+not a downloaded VDB.
 
 **No stock audio.** The soundtrack is generated from oscillators and filtered noise by
-`scripts/make_audio.sh`. Every layer is synthesised: detuned sine drones, brown noise, band
-passed pink noise, and decaying sub bursts on the picture beats. Because it is generated
-rather than sampled, it carries no third-party terms at all. Re-run the script and you get
-the same bed.
+`scripts/make_audio.py`. Every layer is synthesised: wind from band-passed noise that moves
+with the gusts, thunder from filtered noise with rolling envelopes, a music-box tune from
+inharmonic partials, a theremin line, a formant-filtered moan, heartbeat thumps, and a
+synthetic stone-hall reverb. The melodies are original. Because it is generated rather than
+sampled, it carries no third-party terms at all. Re-run the script and you get the same bed.
 
 This matters more than it might seem. Horror and ambient beds are the easiest thing in a
 student project to pull from a free-download site, and clips from those sites frequently

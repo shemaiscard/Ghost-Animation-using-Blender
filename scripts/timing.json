@@ -1,0 +1,37 @@
+{
+  "_about": "Shared timing for scripts/halloween.py (picture) and scripts/make_audio.py (sound). Frames at 24 fps; film time t = (frame - 49) / 24 s.",
+  "fps": 24,
+  "settle": [1, 48],
+  "film": [49, 1488],
+  "shots": {
+    "SH01_moon": 49,
+    "SH01b_reveal": 121,
+    "SH02_rise": 241,
+    "SH03_drift": 577,
+    "SH04_approach": 961,
+    "SH05_vanish": 1249
+  },
+  "fade_in_s": 1.5,
+  "fade_out_s": 1.5,
+  "lightning": [
+    {"frame": 121,  "flashes": [[0, 3, 3.0], [6, 2, 1.65], [11, 2, 1.05]], "thunder_delay_s": 0.9,  "thunder_gain": 0.8,  "close": false},
+    {"frame": 793,  "flashes": [[0, 2, 0.45], [5, 2, 0.3]],                "thunder_delay_s": 2.2,  "thunder_gain": 0.45, "close": false},
+    {"frame": 1141, "flashes": [[0, 4, 1.3], [7, 3, 0.8], [13, 2, 0.4]],   "thunder_delay_s": 0.12, "thunder_gain": 1.2,  "close": true}
+  ],
+  "ghost": {
+    "stir": [241, 300],
+    "notice_hold": [300, 330],
+    "rise": [330, 420],
+    "eyes_on": 400,
+    "hesitate": [1249, 1300],
+    "release": [1309, 1323],
+    "sink": [1309, 1380]
+  },
+  "smoke": {"start": 241, "burst": [1305, 1335]},
+  "whoosh": 1215,
+  "pumpkins_out": [1357, 1375, 1393, 1411, 1429],
+  "music_box": [[0.6, 8.0], [53.6, 59.5]],
+  "theremin": [22.5, 37.5],
+  "heartbeat": [38.5, 44.9],
+  "moans": [[15.6, 20.8], [39.2, 43.6], [44.6, 49.2], [52.8, 56.4]]
+}
